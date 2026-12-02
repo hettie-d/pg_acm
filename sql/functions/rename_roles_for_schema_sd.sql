@@ -11,6 +11,9 @@ begin
 	for v_role in (select rolname from pg_roles
 	                 where rolname in (p_old_schema_name||'_read_only',
 	                                   p_old_schema_name||'_read_write',
+	                                   p_old_schema_name||'_exec_create',
+	                                   p_old_schema_name||'_exec_api',
+	                                   p_old_schema_name||'_exec_report',
 	                                   p_old_schema_name||'_owner')
 	                    or rolname similar to  p_old_schema_name||'[_]s?i?u?d?t?' escape '') loop
 	             v_result:=v_result||$$alter role $$||v_role.rolname||$$ rename to $$||p_new_schema_name||substr(v_role.rolname, length(p_old_schema_name)+1 )||$$;$$ ;

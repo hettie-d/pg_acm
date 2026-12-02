@@ -70,6 +70,13 @@ begin
               grant usage on $$||v_obj.object_type||$$ $$||v_obj.object_identity||$$ to $$||v_roles.role_name;
             end if;
           end loop;
+        when upper(v_obj.object_type) in ('FUNCTION', 'PROCEDURE')
+             and to_regrole(v_obj.schema_name||'_exec_api') is not null then 
+          v_sql:=v_sql||$$;
+          alter $$||v_obj.object_type||$$ $$||v_obj.object_identity||$$ security definer;
+          revoke execute on $$||v_obj.object_type||$$ $$||v_obj.object_identity||$$ from public;
+          grant execute on $$||v_obj.object_type||$$ $$||v_obj.object_identity||$$ to $$||v_obj.schema_name||$$_exec_api;
+          $$;   
         else null;
       end case;
       execute v_sql;

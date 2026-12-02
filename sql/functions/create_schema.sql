@@ -57,7 +57,7 @@ begin
               where tenant_role_name=current_user
           ) a;
       else
-        raise exception 'Please switch to account onwer role to create schema %', p_schema_name;
+        raise exception 'Please switch to account owner role to create schema %', p_schema_name;
     end case;
     v_schema_admin :=v_account||'_owner';
   return (select acm_tools.create_schema_sd(
