@@ -1,4 +1,5 @@
-create or replace function acm_tools.list_account_schemas(p_account_name text)
+drop function if exists acm_tools.list_account_schemas;
+create or replace function acm_tools.list_tenant_schemas(p_account_name text)
 returns setof text language sql
 as
 $$
@@ -23,4 +24,4 @@ $$
           
 ;
 $$;
-revoke execute on function acm_tools.list_account_schemas from public;
+revoke execute on function acm_tools.list_tenant_schemas from public;

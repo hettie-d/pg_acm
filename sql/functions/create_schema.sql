@@ -27,11 +27,11 @@ begin
             select member::text, role::text
               from x
               where member::text=current_user
-                and role::text in (select account_role_name from acm_tools.account_role)
+                and role::text in (select tenant_role_name from acm_tools.tenant_role)
             union
-            select account_role_name, account_role_name
-              from acm_tools.account_role
-              where account_role_name=current_user
+            select tenant_role_name, tenant_role_name
+              from acm_tools.tenant_role
+              where tenant_role_name=current_user
            ) a;
     case (v_cnt)
       when 0 then
@@ -50,11 +50,11 @@ begin
             select distinct substr(role::text,1, length(role::text)-6) into v_account
               from  (select member::text, role::text from x
               where member::text=current_user
-                and role::text in (select account_role_name from acm_tools.account_role)
+                and role::text in (select tenant_role_name from acm_tools.tenant_role)
             union
-            select account_role_name, account_role_name
-              from acm_tools.account_role
-              where account_role_name=current_user
+            select tenant_role_name, tenant_role_name
+              from acm_tools.tenant_role
+              where tenant_role_name=current_user
           ) a;
       else
         raise exception 'Please switch to account onwer role to create schema %', p_schema_name;

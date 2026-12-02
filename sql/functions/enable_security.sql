@@ -47,9 +47,9 @@ v_db_owner:=(select
                 pg_catalog.pg_get_userbyid(d.datdba)
              from pg_catalog.pg_database d
              where d.datname =current_database());
-v_sql:= $$grant execute on function acm_tools.create_cust_account to $$||v_db_owner||$$;
- grant execute on function acm_tools.drop_cust_account to $$||v_db_owner||$$;
- grant execute on function acm_tools.drop_cust_account_sd to $$||v_db_owner||$$;$$;
+v_sql:= $$grant execute on function acm_tools.create_tenant to $$||v_db_owner||$$;
+ grant execute on function acm_tools.drop_tenant to $$||v_db_owner||$$;
+ grant execute on function acm_tools.drop_tenant_sd to $$||v_db_owner||$$;$$;
 v_sql:=v_sql||$$grant usage on schema acm_tools to $$||v_db_owner||$$;
 grant execute on function acm_tools.check_stack to $$||v_db_owner||$$;
 grant execute on function acm_tools.create_schema to $$||v_db_owner||$$;
@@ -61,7 +61,7 @@ grant execute on function acm_tools.assign_schema_role_sd to $$||v_db_owner||$$;
 grant execute on function acm_tools.create_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.create_role_for_schema to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_app_role to $$||v_db_owner||$$;
-grant execute on function acm_tools.assign_account_role to $$||v_db_owner||$$;
+grant execute on function acm_tools.assign_tenant_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_schema_owner_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_ro_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.revoke_role to $$||v_db_owner||$$;
@@ -71,7 +71,7 @@ grant execute on function acm_tools.revoke_schema_schema_owner_role to $$||v_db_
 grant execute on function acm_tools.revoke_schema_ro_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.check_schema_perm to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_role(text, text, text) to $$||v_db_owner||$$;
-grant execute on function acm_tools.list_account_schemas to $$||v_db_owner||$$;
+grant execute on function acm_tools.list_tenant_schemas to $$||v_db_owner||$$;
 grant execute on function acm_tools.terminate_process to $$||v_db_owner;
 
 execute v_sql;
