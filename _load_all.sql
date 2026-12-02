@@ -39,6 +39,7 @@ create schema if not exists acm_tools;
 \ir sql/functions/assign_tenant_role.sql 
 \ir sql/functions/assign_role.sql
 \ir sql/functions/assign_schema_app_role.sql
+\ir sql/functions/assign_schema_api_role.sql
 \ir sql/functions/assign_schema_role_sd.sql
 \ir sql/functions/assign_schema_role.sql
 \ir sql/functions/assign_schema_ro_role.sql

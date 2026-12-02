@@ -61,6 +61,7 @@ grant execute on function acm_tools.assign_schema_role_sd to $$||v_db_owner||$$;
 grant execute on function acm_tools.create_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.create_role_for_schema to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_app_role to $$||v_db_owner||$$;
+grant execute on function acm_tools.assign_schema_api_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_tenant_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_schema_owner_role to $$||v_db_owner||$$;
 grant execute on function acm_tools.assign_schema_ro_role to $$||v_db_owner||$$;

@@ -26,8 +26,13 @@ begin;
 
 -- plan() creates temp tables; keep fix_owner_grants away from pg_temp.
 alter event trigger fix_owner_grants disable;
-select plan(48);
+select plan(64);
 alter event trigger fix_owner_grants enable;
+
+-- checked before any tenant exists: create_tenant grants the tenant role to the
+-- database owner, which would hide a missing grant from enable_security
+select function_privs_are('acm_tools', 'assign_schema_api_role', array['text', 'text', 'text', 'boolean'],
+  'exec_test_db_owner', array['EXECUTE'], 'database owner can execute assign_schema_api_role');
 
 set role exec_test_db_admin;
 select * from acm_tools.create_tenant('ext1');
@@ -145,6 +150,49 @@ select hasnt_role('ex2_exec_create', 'ex2_exec_create was dropped with schema ex
 select hasnt_role('ex2_exec_api',    'ex2_exec_api was dropped with schema ex2');
 select hasnt_role('ex2_exec_report', 'ex2_exec_report was dropped with schema ex2');
 select lives_ok($$create schema ex2;$$, 'schema ex2 can be created again after drop');
+
+---- acm_tools.assign_schema_api_role ----
+
+select has_function('acm_tools', 'assign_schema_api_role', array['text', 'text', 'text', 'boolean'],
+  'function acm_tools.assign_schema_api_role exists');
+select function_privs_are('acm_tools', 'assign_schema_api_role', array['text', 'text', 'text', 'boolean'],
+  'ext1_owner', array['EXECUTE'], 'tenant owner ext1_owner can execute assign_schema_api_role');
+select function_privs_are('acm_tools', 'assign_schema_api_role', array['text', 'text', 'text', 'boolean'],
+  'ex2_read_only', array[]::text[], 'assign_schema_api_role is not executable by public');
+
+create table ex2.orders (id int primary key);
+create function ex2.order_count() returns int language sql as 'select count(*)::int from ex2.orders';
+
+select throws_ok($$select acm_tools.assign_schema_api_role('ex2', 'ex2_api_user')$$,
+  'P0001', 'NULL password for new user: ex2_api_user', 'new user without a password is rejected');
+select lives_ok($$select acm_tools.assign_schema_api_role('ex2', 'ex2_api_user', 'api2')$$,
+  'assign_schema_api_role creates new user ex2_api_user');
+select has_user('ex2_api_user', 'user ex2_api_user was created');
+select is_member_of('ex2_exec_api', 'ex2_api_user', 'ex2_api_user is a member of ex2_exec_api');
+select is((select setconfig from pg_db_role_setting where setrole = 'ex2_api_user'::regrole and setdatabase = 0),
+  array['search_path=ex2, public'], 'search_path of ex2_api_user is set to ex2, public');
+
+select lives_ok($$select acm_tools.assign_schema_api_role('ex2', 'ex1_api_user', null, false)$$,
+  'existing user ex1_api_user gets ex2_exec_api without a password');
+select is_member_of('ex2_exec_api', 'ex1_api_user', 'ex1_api_user is a member of ex2_exec_api');
+select is((select count(*)::int from pg_db_role_setting where setrole = 'ex1_api_user'::regrole), 0,
+  'p_update_search_path => false leaves the search_path of ex1_api_user alone');
+
+set role ex2_api_user;
+select is(ex2.order_count(), 0, 'ex2_api_user can execute ex2.order_count');
+select throws_ok($$select * from ex2.orders$$, '42501', null, 'ex2_api_user cannot select from ex2.orders directly');
+
+set role exec_test_db_admin;
+select * from acm_tools.create_tenant('ext2');
+set role ext2_owner;
+select throws_ok($$select acm_tools.assign_schema_api_role('ex2', 'ext2_api_user', 'api3')$$,
+  'P0001', 'You are not allowed to assign roles in schema ex2', 'another tenant cannot assign ex2_exec_api');
+
+set role exec_test_db_owner;
+select lives_ok($$select acm_tools.assign_schema_api_role('ex2', 'db_api_user', 'api4')$$,
+  'database owner can assign ex2_exec_api');
+
+set role ext1_owner;
 
 ---- schema name length leaves room for the longest role suffix ----
 

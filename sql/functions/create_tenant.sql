@@ -34,6 +34,7 @@ begin
   grant execute on function acm_tools.revoke_role to %s;
   grant execute on function acm_tools.revoke_role_sd to %s;
   grant execute on function acm_tools.assign_schema_app_role to %s;
+  grant execute on function acm_tools.assign_schema_api_role to %s;
   grant execute on function acm_tools.assign_schema_schema_owner_role to %s;
   grant execute on function acm_tools.assign_schema_ro_role to %s;
   grant execute on function acm_tools.revoke_schema_app_role to %s;
@@ -45,6 +46,7 @@ begin
   v_sql_role,
   v_sql_role,
   v_db_owner,
+  v_sql_role,
   v_sql_role,
   v_sql_role,
   v_sql_role,
