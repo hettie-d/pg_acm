@@ -4,15 +4,15 @@
 
 | Function name | Description | Permissions Needed |
 | ------------- | ----------- | ------------------ |
-| `acm_tools.perm_create_cust_account(account_name)` | creates a new account | `database owner` |
-| `acm_tools.perm_drop_cust_account(account_name)` | drops an account | `database owner` |
-| `acm_tools.perm_assign_schema_schema_owner_role(schema_name, schema_owner_name, schema_owner_password)` | assigns schema owner roles to users | `account owner` |
-| `acm_tools.perm_revoke_schema_schema_owner_role(schema_name, schema_owner_name)` | revokes schema owner roles from users | `account owner` |
-| `acm_tools.perm_assign_account_role(account_name, role_name, role_password)` | assigns account owner roles to users | `account owner` |
-| `acm_tools.perm_assign_schema_app_role(schema_name, app_user_name, app_user_password)` | assigns read_write roles to users | `account owner` |
-| `acm_tools.perm_revoke_schema_app_role(schema_name, app_user_name)` | revokes read_write roles from users | `account owner` |
-| `acm_tools.perm_assign_schema_ro_role(schema_name, ro_user_name, ro_user_password)` | assigns read_only roles to users | `account owner` |
-| `acm_tools.perm_revoke_schema_ro_role(schema_name, ro_user_name)` | revokes read_only roles from users | `account owner` |
+| `acm_tools.create_cust_account(account_name)` | creates a new account | `database owner` |
+| `acm_tools.drop_cust_account(account_name)` | drops an account | `database owner` |
+| `acm_tools.assign_schema_schema_owner_role(schema_name, schema_owner_name, schema_owner_password)` | assigns schema owner roles to users | `account owner` |
+| `acm_tools.revoke_schema_schema_owner_role(schema_name, schema_owner_name)` | revokes schema owner roles from users | `account owner` |
+| `acm_tools.assign_account_role(account_name, role_name, role_password)` | assigns account owner roles to users | `account owner` |
+| `acm_tools.assign_schema_app_role(schema_name, app_user_name, app_user_password)` | assigns read_write roles to users | `account owner` |
+| `acm_tools.revoke_schema_app_role(schema_name, app_user_name)` | revokes read_write roles from users | `account owner` |
+| `acm_tools.assign_schema_ro_role(schema_name, ro_user_name, ro_user_password)` | assigns read_only roles to users | `account owner` |
+| `acm_tools.revoke_schema_ro_role(schema_name, ro_user_name)` | revokes read_only roles from users | `account owner` |
 
 ## How to use
 
